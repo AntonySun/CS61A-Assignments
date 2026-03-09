@@ -8,7 +8,7 @@ def digit(n, k):
     >>> digit(3579, 10)
     0
     """
-    return ____
+    return (n // (10**k)) % 10
 
 
 def middle(a, b, c):
@@ -26,7 +26,7 @@ def middle(a, b, c):
     >>> middle(30, 5, 40)
     30
     """
-    return ____
+    return a+b+c - max(a, b, c) - min(a ,b, c) 
 
 
 def falling(n, k):
@@ -42,6 +42,14 @@ def falling(n, k):
     1
     """
     "*** YOUR CODE HERE ***"
+    if (k == 0):
+        return 1
+    if (k > n):
+        k = n
+    a = 1
+    for i in range (k):
+        a = a*(n-i)
+    return a
 
 
 def divisible_by_k(n, k):
@@ -65,6 +73,16 @@ def divisible_by_k(n, k):
     0
     """
     "*** YOUR CODE HERE ***"
+    if (k > n):
+        return 0
+    if (k == n):
+        return 1
+    a = 0
+    for i in range(n):
+        if ((i+1)%k == 0) :
+            print(i+1)
+            a = a+1
+    return a
 
 
 def sum_digits(y):
@@ -81,6 +99,11 @@ def sum_digits(y):
     6
     """
     "*** YOUR CODE HERE ***"
+    a = 0
+    while (y > 0):
+        a = a + (y%10)
+        y = y // 10
+    return a
 
 
 def double_eights(n):
@@ -99,4 +122,9 @@ def double_eights(n):
     False
     """
     "*** YOUR CODE HERE ***"
+    while (n >=88):
+        if ((n)%100 == 88):
+            return True
+        n = n // 10
+    return False
 
